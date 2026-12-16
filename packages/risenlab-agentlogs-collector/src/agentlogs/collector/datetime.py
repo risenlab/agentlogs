@@ -32,4 +32,7 @@ def format_utc_datetime(datetime: dt.datetime) -> str:
     return datetime.strftime("%Y-%m-%d %H:%M:%S")
 
 def parse_utc_datetime(datetime_str: str) -> dt.datetime:
-    return dt.datetime.fromisoformat(datetime_str).replace(tzinfo=dt.timezone.utc)
+    parsed = dt.datetime.fromisoformat(datetime_str)
+    if parsed.tzinfo is None:
+        return parsed.replace(tzinfo=dt.timezone.utc)
+    return parsed.astimezone(dt.timezone.utc)

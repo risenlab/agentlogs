@@ -122,7 +122,9 @@ def parse_created(value: int | str | None) -> dt.datetime | None:
             return parsed.astimezone(dt.timezone.utc)
 
     if value > 10**12:
-        value = int(value / 1000)
+        seconds, milliseconds = divmod(value, 1000)
+        parsed = dt.datetime.fromtimestamp(seconds, tz=dt.timezone.utc)
+        return parsed + dt.timedelta(milliseconds=milliseconds)
     return dt.datetime.fromtimestamp(value, tz=dt.timezone.utc)
 
 def format_content_filter_category(raw: Mapping[str, Any]) -> ContentFilterCategory:
